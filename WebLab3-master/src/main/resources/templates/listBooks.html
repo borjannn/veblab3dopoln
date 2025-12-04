@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Book Reservation - Welcome and choose a Book</title>
+    <style type="text/css">
+        body {
+            width: 800px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .book-option {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .book-option:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Welcome to our Book Reservation App</h1>
+</header>
+<main>
+<!--    <form method="get" th:action="@{/books}">-->
+<!--        <label for="authorSearch">Navedete Avtor</label>-->
+<!--        <input type="text" id="authorSearch" name="author" th:value="${authorSearch}">-->
+<!--        <button type="submit">Search</button>-->
+<!--    </form>-->
+
+
+
+<!--    <form method="post" th:action="@{${book == null ? '/books/add' : '/books/edit/' + book.id}}">-->
+
+<!--        <div class="form-group">-->
+<!--            <label for="name">Product name</label>-->
+<!--            <input type="text"-->
+<!--                   class="form-control"-->
+<!--                   id="name"-->
+<!--                   name="title"-->
+<!--                   th:value="${book != null ? book.getTitle() : ''}"-->
+<!--                   required-->
+<!--                   placeholder="Enter book Title">-->
+<!--        </div>-->
+<!--        <div class="form-group">-->
+<!--            <label for="price">Price</label>-->
+<!--            <input type="text"-->
+<!--                   class="form-control"-->
+<!--                   id="price"-->
+<!--                   name="genre"-->
+<!--                   th:value="${book?.getGenre()}"-->
+<!--                   placeholder="Enter book genre">-->
+<!--        </div>-->
+<!--        <div class="form-group">-->
+<!--            <label for="quantity">Quantity</label>-->
+<!--            <input type="number"-->
+<!--                   class="form-control"-->
+<!--                   id="quantity"-->
+<!--                   name="averageRating"-->
+<!--                   th:value="${book?.getAverageRating()}"-->
+<!--                   placeholder="Enter average rating">-->
+<!--        </div>-->
+<!--        <div class="form-group">-->
+<!--            <label>Author Level</label>-->
+<!--            <select name="authorId" class="form-control">-->
+<!--                <option th:each="author : ${authors}"-->
+<!--                        th:text="${author.name}"-->
+<!--                        th:value="${author.id}"-->
+<!--                        th:selected="${author != null ? author?.getName() == author.getName() : false}"-->
+<!--                >-->
+<!--                </option>-->
+<!--            </select>-->
+<!--        </div>-->
+<!--        </div>-->
+<!--        <button id="submit" type="submit" class="btn btn-primary">Submit</button>-->
+<!--        <a type="button" class="btn btn-primary" href="/products">Back</a>-->
+<!--    </form>-->
+
+
+    <div class="container mt-4">
+        <form th:action="@{/books}" th:method="GET">
+            <div class="row g-3 align-items-end">
+
+                <!-- Name search -->
+                <!--                //title author ,genre rating-->
+                <div class="col-md-6">
+                    <label>Search by Name</label>
+                    <input type="text"
+                           name="title"
+                           th:value="${title}"
+                           placeholder="Enter book title">
+                </div>
+
+                <!-- Category dropdown -->
+                <div class="col-md-3">
+                    <label>Category</label>
+                    <select name="author">
+                        <option value="">All categories</option>
+                        <option th:each="auth : ${authors}"
+                                th:value="${auth.id}"
+                                th:text="${auth.name}"
+                                th:selected="${author?.equals(auth.name)}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Category</label>
+                    <input type="text"
+                           name="genre"
+                           th:value="${genre}"
+                           placeholder="Enter book genre">
+                </div>
+
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+
+
+
+    <a th:href="@{'/books/add'}    ">Add Book</a>
+    <ul th:if="${books.size() > 0}">
+            <li>
+                <div th:each="book : ${books}">
+                    <p th:text="${book.getTitle()}"></p>
+                    <p th:text="${book.getAverageRating()}"></p>
+                    <th:block>
+                        <form th:action="@{'/books/delete/{id}' (id=${book.getId()})}" th:method="POST">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </th:block>
+                    <th:block>
+                        <a th:href="@{'/books/edit/{id}' (id=${book.getId()})}">Edit</a>
+                    </th:block>
+                </div>
+            </li>
+        </ul>
+
+
+
+
+    <form th:action="@{'/bookReservation'}" method="POST">
+
+        <h2>Choose a book:</h2>
+
+        <div class="form-group">
+            <label>Product Level</label>
+            <select name="bookId" class="form-control">
+                <option th:each="book : ${books}"
+                        th:text="${book.getTitle()}"
+                        th:value="${book.getId()}">
+                </option>
+            </select>
+        </div>
+        <h2>Enter your information:</h2>
+        <label>Your Name:</label>
+        <input type="text" name="readerName" required><br/>
+        <label>Your Address:</label>
+        <input type="text" name="readerAddress" required><br/>
+
+        <h2>Choose number of copies:</h2>
+        <input type="number" name="numCopies" min="1" max="10" required><br/>
+        <br/>
+        <input type="submit" value="Reserve Book">
+    </form>
+</main>
+</body>
+
+</html>
